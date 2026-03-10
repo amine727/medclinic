@@ -1,0 +1,256 @@
+/* style.css - styles de base pour MedClinic */
+
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.app-header {
+    -fx-background-color: linear-gradient(#2D79C7, #1B4F86);
+    -fx-padding: 10px 18px; /* moins d'espace vertical pour un logo réduit */
+    -fx-alignment: center-left;
+}
+
+.header-logo {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 8, 0, 0, 3);
+    -fx-padding: 2 6 2 6;
+    -fx-max-height: 80px; /* garantir que le logo ne dépasse pas */
+}
+
+.app-title {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.app-subtitle {
+    -fx-text-fill: #dbe9ff;
+    -fx-font-size: 13px;
+}
+
+.sidebar {
+    -fx-background-color: #f4f7fb;
+    -fx-padding: 12px;
+    -fx-border-width: 0 1 0 0;
+    -fx-border-color: #e1e6ee;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #2b3b4a;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 12 10 12;
+    -fx-pref-width: 180px;
+    -fx-wrap-text: false;
+}
+
+.nav-button:hover {
+    -fx-background-color: #e6f0ff;
+}
+
+.nav-button.active {
+    -fx-background-color: #cfe4ff;
+    -fx-border-color: transparent transparent transparent #2D79C7;
+    -fx-border-width: 0 0 0 4;
+    -fx-text-fill: #1b4f86;
+    -fx-font-weight: bold;
+}
+
+.nav-button:focused {
+    -fx-focus-color: transparent;
+}
+
+.content-area {
+    -fx-background-color: white;
+    -fx-padding: 20;
+}
+
+.welcome-title {
+    -fx-font-size: 22px;
+    -fx-text-fill: #2b3b4a;
+}
+
+.welcome-subtitle {
+    -fx-text-fill: #6b7782;
+}
+
+/* Hero */
+.hero {
+    -fx-padding: 20 10 20 10;
+}
+
+.hero-left {
+    -fx-max-width: 520px;
+}
+
+.hero-title {
+    -fx-font-size: 36px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #0b3550;
+}
+
+.hero-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #3f5968;
+}
+
+.hero-desc {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6b7782;
+    -fx-padding: 6 0 12 0;
+}
+
+.action-button {
+    -fx-background-color: #eef6ff;
+    -fx-border-color: #cfe4ff;
+    -fx-padding: 8 14 8 14;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+}
+
+.action-button.primary {
+    -fx-background-color: linear-gradient(#2D79C7, #1B4F86);
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(two-pass-box, rgba(16,50,90,0.12), 8, 0, 0, 2);
+}
+
+.stats-bar {
+    -fx-padding: 6 0 0 0;
+}
+
+.stats-grid {
+    -fx-padding: 6 0 0 0;
+}
+
+.stat-card {
+    -fx-pref-width: 160px;
+    -fx-pref-height: 100px;
+    -fx-background-color: linear-gradient(#ffffff, #f7fbff);
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-padding: 12;
+    -fx-alignment: CENTER_LEFT;
+    -fx-effect: dropshadow(two-pass-box, rgba(16,50,90,0.06), 12, 0, 0, 4);
+}
+
+.stat-icon {
+    -fx-font-size: 20px;
+}
+
+.stat-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #6b7782;
+}
+
+.stat-number {
+    -fx-font-size: 20px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #0b3550;
+}
+
+.divider {
+    -fx-background-color: linear-gradient(to right, rgba(10,61,98,0.04), rgba(10,61,98,0.02));
+    -fx-border-radius: 1;
+}
+
+.section-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #102935;
+}
+
+.metric-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #6b7782;
+}
+
+.metric-value {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+}
+
+.home-footer {
+    -fx-font-size: 12px;
+    -fx-text-fill: #8a98a6;
+}
+
+.hamburger {
+    -fx-font-size: 16px;
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+}
+
+.sidebar.collapsed {
+    -fx-pref-width: 60;
+}
+
+/* Welcome card */
+.welcome-card {
+    -fx-background-color: linear-gradient(#ffffff, #f7fbff);
+    -fx-padding: 18 20 18 20;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: rgba(20,60,90,0.06);
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(two-pass-box, rgba(16,50,90,0.08), 14, 0, 0, 6);
+    -fx-pref-width: 360;
+}
+
+.welcome-big-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f3350;
+}
+
+.welcome-desc {
+    -fx-font-size: 14px;
+    -fx-text-fill: #516973;
+}
+
+.welcome-card:hover {
+    -fx-effect: dropshadow(two-pass-box, rgba(16,50,90,0.12), 18, 0, 0, 8);
+    -fx-translate-y: -4;
+}
+
+.welcome-card .action-button {
+    -fx-padding: 8 16 8 16;
+}
+
+/* Hero illustration placeholder */
+.hero-illustration {
+    -fx-background-color: linear-gradient(to right, #eaf6ff, #ffffff);
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(two-pass-box, rgba(10,50,80,0.04), 12, 0, 0, 6);
+}
+
+.quick-actions .action-button {
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 10 14 10 14;
+    -fx-font-size: 13px;
+}
+
+/* Mini chart style */
+.chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+/* Recent list */
+.list-view {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+/* Responsive tweaks */
+@media screen and (max-width: 800px) {
+    .welcome-card {
+        -fx-pref-width: 100%;
+    }
+}
+
+@media screen and (max-width: 900px) {
+    .hero-left { -fx-max-width: 100%; }
+    .stat-card { -fx-pref-width: 140px; -fx-pref-height: 90px; }
+}

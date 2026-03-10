@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.clinic.ui.controllers.RendezVousFormController" spacing="10" style="-fx-padding: 10;">
+
+    <Label text="Formulaire Rendez-vous" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="10" vgap="10">
+        <Label text="Date:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="datePicker" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Heure (HH:MM):" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <Spinner fx:id="heureSpinner" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+        <Label text="Patient:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="patientCombo" prefWidth="300" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Médecin:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="medecinCombo" prefWidth="300" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="10" alignment="center">
+        <Button text="Enregistrer" onAction="#save"/>
+        <Button text="Annuler" onAction="#close"/>
+    </HBox>
+
+</VBox>

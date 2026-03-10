@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.clinic.ui.controllers.DashboardController" stylesheets="/styles/style.css">
+
+    <!-- En-tête -->
+    <top>
+        <HBox styleClass="app-header" spacing="10" alignment="CENTER_LEFT">
+            <Button fx:id="btnToggleSidebar" text="☰" onAction="#toggleSidebar" styleClass="hamburger"/>
+            <ImageView fitHeight="80" preserveRatio="true" smooth="true" styleClass="header-logo">
+                <image>
+                    <Image url="@/images/header.jpg.png" />
+                </image>
+            </ImageView>
+            <Label text="MedClinic" styleClass="app-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Gestion de clinique" styleClass="app-subtitle"/>
+        </HBox>
+    </top>
+
+    <!-- Barre latérale de navigation -->
+    <left>
+        <VBox fx:id="sidebar" styleClass="sidebar" spacing="8" prefWidth="200" style="-fx-padding: 10;">
+            <Button fx:id="btnAccueil" text="🏠  Accueil" onAction="#openHome" styleClass="nav-button">
+                <tooltip>
+                    <Tooltip text="Retour à l'accueil" />
+                </tooltip>
+            </Button>
+            <Button fx:id="btnPatients" text="🧑‍⚕️  Patients" onAction="#openPatients" styleClass="nav-button">
+                <tooltip>
+                    <Tooltip text="Gérer les patients" />
+                </tooltip>
+            </Button>
+            <Button fx:id="btnMedecins" text="👩‍⚕️  Médecins" onAction="#openMedecins" styleClass="nav-button">
+                <tooltip>
+                    <Tooltip text="Gérer les médecins" />
+                </tooltip>
+            </Button>
+            <Button fx:id="btnRendezVous" text="📅  Rendez-vous" onAction="#openRendezVous" styleClass="nav-button">
+                <tooltip>
+                    <Tooltip text="Planifier et consulter les rendez-vous" />
+                </tooltip>
+            </Button>
+            <Button fx:id="btnDossiers" text="📁  Dossiers" onAction="#openDossiers" styleClass="nav-button">
+                <tooltip>
+                    <Tooltip text="Historique des consultations" />
+                </tooltip>
+            </Button>
+            <Button fx:id="btnFactures" text="💳  Factures" onAction="#openFactures" styleClass="nav-button">
+                <tooltip>
+                    <Tooltip text="Gérer les factures" />
+                </tooltip>
+            </Button>
+        </VBox>
+    </left>
+
+    <!-- Zone centrale : le contenu des vues sera chargé ici -->
+    <center>
+        <StackPane fx:id="content" styleClass="content-area">
+            <!-- Hero créatif : titre, sous-titre, actions rapides et stats -->
+            <VBox spacing="16" alignment="TOP_CENTER" style="-fx-padding: 24;" prefWidth="700">
+                <HBox spacing="20" alignment="CENTER_LEFT" styleClass="hero">
+                    <VBox spacing="6" alignment="CENTER_LEFT">
+                        <Label text="MedClinic" styleClass="hero-title"/>
+                        <Label text="L'application de gestion complète pour votre clinique" styleClass="hero-subtitle"/>
+
+                        <HBox spacing="10" styleClass="quick-actions" alignment="CENTER_LEFT">
+                            <Button text="Nouveau patient" onAction="#openPatients" styleClass="action-button"/>
+                            <Button text="Nouveau rendez-vous" onAction="#openRendezVous" styleClass="action-button primary"/>
+                            <Button text="Facturer" onAction="#openFactures" styleClass="action-button"/>
+                        </HBox>
+                    </VBox>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <VBox spacing="8" alignment="CENTER_RIGHT" style="-fx-padding: 10;">
+                        <!-- Carte de bienvenue créative -->
+                        <VBox styleClass="welcome-card" spacing="10" alignment="CENTER_LEFT" prefWidth="320" prefHeight="140">
+                            <Label text="Bienvenue dans MedClinic" styleClass="welcome-big-title"/>
+                            <Label text="Gérez vos patients, rendez‑vous et factures facilement." styleClass="welcome-desc" wrapText="true"/>
+                            <HBox spacing="10">
+                                <Button text="Commencer" onAction="#openPatients" styleClass="action-button primary"/>
+                                <Button text="Planifier" onAction="#openRendezVous" styleClass="action-button"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </HBox>
+
+                <!-- Cartes de statistiques -->
+                <HBox spacing="12" alignment="CENTER" styleClass="stats-bar">
+                    <VBox styleClass="stat-card">
+                        <Label text="Patients" styleClass="stat-label"/>
+                        <Label fx:id="patientsCountLabel" text="0" styleClass="stat-value"/>
+                    </VBox>
+                    <VBox styleClass="stat-card">
+                        <Label text="Médecins" styleClass="stat-label"/>
+                        <Label fx:id="medecinsCountLabel" text="0" styleClass="stat-value"/>
+                    </VBox>
+                    <VBox styleClass="stat-card">
+                        <Label text="Rendez-vous aujourd'hui" styleClass="stat-label"/>
+                        <Label fx:id="rvsTodayCountLabel" text="0" styleClass="stat-value"/>
+                    </VBox>
+                    <VBox styleClass="stat-card">
+                        <Label text="Factures" styleClass="stat-label"/>
+                        <Label fx:id="facturesCountLabel" text="0" styleClass="stat-value"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Graphique des rendez-vous (7 derniers jours) -->
+                <VBox spacing="12" alignment="CENTER_LEFT" style="-fx-padding: 8 0 0 0;">
+                    <Label text="Rendez‑vous (7 derniers jours)" styleClass="hero-subtitle"/>
+                    <BarChart fx:id="rvChart" prefHeight="220" prefWidth="760" animated="false">
+                        <xAxis>
+                            <CategoryAxis fx:id="xAxis" />
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis fx:id="yAxis" />
+                        </yAxis>
+                    </BarChart>
+                </VBox>
+
+                <Region prefHeight="10"/>
+
+                <Label text="Application de gestion clinique" styleClass="home-footer"/>
+            </VBox>
+        </StackPane>
+    </center>
+
+</BorderPane>

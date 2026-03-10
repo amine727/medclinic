@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.clinic.ui.controllers.RendezVousController" spacing="10" style="-fx-padding: 10;">
+    <Label text="Gestion des Rendez-vous" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Filtrer par date:"/>
+        <DatePicker fx:id="filterDate"/>
+        <Label text="Recherche (patient/médecin):"/>
+        <TextField fx:id="filterText" promptText="Nom ou spécialité"/>
+        <Button text="Filtrer" onAction="#applyFilter"/>
+        <Button text="Réinitialiser" onAction="#clearFilter"/>
+    </HBox>
+
+    <TableView fx:id="rvTable" prefHeight="400">
+        <columns>
+            <TableColumn text="ID" fx:id="colId" prefWidth="50"/>
+            <TableColumn text="Date" fx:id="colDate" prefWidth="200"/>
+            <TableColumn text="Patient" fx:id="colPatient" prefWidth="250"/>
+            <TableColumn text="Médecin" fx:id="colMedecin" prefWidth="200"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10">
+        <Button text="Ajouter" onAction="#add"/>
+        <Button text="Modifier" onAction="#edit"/>
+        <Button text="Supprimer" onAction="#delete"/>
+    </HBox>
+</VBox>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox spacing="20" alignment="TOP_CENTER"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      stylesheets="/styles/style.css"
+      styleClass="content-area"
+      fx:controller="com.clinic.ui.controllers.HomeController">
+
+    <!-- Hero principal -->
+    <HBox spacing="20" alignment="CENTER_LEFT" styleClass="hero">
+        <VBox fx:id="heroLeft" spacing="10" styleClass="hero-left">
+            <Label text="Bienvenue dans MedClinic" styleClass="hero-title" />
+            <Label text="L'outil moderne pour gérer vos patients, rendez‑vous et factures" styleClass="hero-subtitle" wrapText="true" />
+
+            <Label text="Accédez rapidement aux actions les plus courantes et suivez l'activité en un coup d'œil." styleClass="hero-desc" wrapText="true" />
+
+            <HBox spacing="10" styleClass="quick-actions">
+                <Button text="➕  Ajouter patient" styleClass="action-button primary" fx:id="btnAddPatient" />
+                <Button text="📅  Nouveau RDV" styleClass="action-button" fx:id="btnNewRdv" />
+                <Button text="💳  Nouvelle facture" styleClass="action-button" fx:id="btnNewFacture" />
+            </HBox>
+
+            <HBox spacing="12" alignment="CENTER_LEFT" styleClass="small-metrics">
+                <VBox>
+                    <Label text="Dernier patient" styleClass="metric-label" />
+                    <Label text="—" fx:id="lastPatient" styleClass="metric-value" />
+                </VBox>
+                <VBox>
+                    <Label text="RDV aujourd'hui" styleClass="metric-label" />
+                    <Label text="0" fx:id="todayRdv" styleClass="metric-value" />
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <Region HBox.hgrow="ALWAYS" />
+
+        <!-- Cartes statistiques à droite -->
+        <GridPane fx:id="statsGrid" hgap="12" vgap="12" styleClass="stats-grid">
+            <VBox styleClass="stat-card">
+                <FontIcon iconLiteral="fas-user-md" styleClass="stat-icon" />
+                <Label text="Patients" styleClass="stat-label" />
+                <Label text="0" styleClass="stat-number" fx:id="patientsCount" />
+            </VBox>
+
+            <VBox styleClass="stat-card" GridPane.columnIndex="1">
+                <FontIcon iconLiteral="fas-user-nurse" styleClass="stat-icon" />
+                <Label text="Médecins" styleClass="stat-label" />
+                <Label text="0" styleClass="stat-number" fx:id="medecinsCount" />
+            </VBox>
+
+            <VBox styleClass="stat-card" GridPane.rowIndex="1">
+                <FontIcon iconLiteral="fas-calendar-alt" styleClass="stat-icon" />
+                <Label text="Rendez‑vous" styleClass="stat-label" />
+                <Label text="0" styleClass="stat-number" fx:id="rdvCount" />
+            </VBox>
+
+            <VBox styleClass="stat-card" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <FontIcon iconLiteral="fas-file-invoice" styleClass="stat-icon" />
+                <Label text="Factures" styleClass="stat-label" />
+                <Label text="0" styleClass="stat-number" fx:id="facturesCount" />
+            </VBox>
+        </GridPane>
+    </HBox>
+
+    <!-- Ligne séparatrice légère -->
+    <Pane styleClass="divider" prefHeight="1" />
+
+    <!-- Graphique + activité récente -->
+    <HBox spacing="12" alignment="TOP_LEFT">
+        <VBox spacing="8" prefWidth="620">
+            <Label text="Activité - Rendez‑vous (7 derniers jours)" styleClass="section-title" />
+            <LineChart fx:id="miniChart" prefWidth="620" prefHeight="260">
+                <xAxis>
+                    <CategoryAxis side="BOTTOM" />
+                </xAxis>
+                <yAxis>
+                    <NumberAxis side="LEFT" />
+                </yAxis>
+            </LineChart>
+        </VBox>
+
+        <VBox spacing="8" prefWidth="320">
+            <Label text="Activité récente" styleClass="section-title" />
+            <ListView fx:id="recentList" prefHeight="300" />
+        </VBox>
+    </HBox>
+
+</VBox>
